@@ -1,94 +1,372 @@
-<section id="projects">
-      <div class="section-head">
-        <h2>Featured Projects</h2>
-        <div class="line"></div>
-      </div>
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-top">
-            <h3>PyShop — Online Shop Platform</h3>
-            <span class="badge badge-blue">Web App</span>
-          </div>
-          <p>
-            Full-stack Python/Django e-commerce application featuring a product storefront, shopping cart,
-            user authentication (django-allauth), PDF invoice generation, and an admin panel built for
-            quick customization and deployment.
-          </p>
-          <div class="tech-row">
-            <span class="tech">Python</span>
-            <span class="tech">Django</span>
-            <span class="tech">SQL</span>
-            <span class="tech">django-allauth</span>
-            <span class="tech">xhtml2pdf</span>
-          </div>
-        </article>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MD. Nafiz Zawad | Portfolio</title>
+  <style>
+    :root {
+      --forest: #1f3d32;
+      --forest-dark: #152b23;
+      --mint: #24c38b;
+      --navy: #070d45;
+      --ink: #111827;
+      --muted: #4b5563;
+      --bg: #ffffff;
+      --border: #e5e7eb;
+    }
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Atlas Browser</h3>
-            <span class="badge badge-green">Desktop App</span>
-          </div>
-          <p>
-            Lightweight, privacy-focused desktop web browser built for Linux using Python, GTK 3, and
-            WebKit2GTK. Designed with minimal bloat, strict privacy defaults, and native desktop launcher
-            integration.
-          </p>
-          <div class="tech-row">
-            <span class="tech">Python</span>
-            <span class="tech">GTK 3</span>
-            <span class="tech">WebKit2GTK</span>
-            <span class="tech">Linux</span>
-          </div>
-        </article>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Web Video Downloader App</h3>
-            <span class="badge badge-blue">Web Tool</span>
-          </div>
-          <p>
-            Web-based media downloader powered by Flask and yt-dlp for fetching publicly accessible,
-            non-DRM videos directly from pasted links, with optional FFmpeg support for 1080p+/4K stream
-            merging and MP3 extraction.
-          </p>
-          <div class="tech-row">
-            <span class="tech">Python</span>
-            <span class="tech">Flask</span>
-            <span class="tech">yt-dlp</span>
-            <span class="tech">FFmpeg</span>
-          </div>
-        </article>
+    /* Header & Dropdown */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: var(--forest);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .nav-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      color: var(--mint);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+    }
+    .desktop-nav {
+      display: none;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .desktop-nav a {
+      color: #ecfdf5;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .desktop-nav a:hover { color: var(--mint); }
+    .menu-btn {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      padding: 0.35rem 0.65rem;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .dropdown-menu {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: var(--forest);
+      padding: 1rem 1.25rem 1.5rem;
+      gap: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .dropdown-menu.open { display: flex; }
+    .dropdown-menu a {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+    }
+    .dropdown-menu a:hover { color: #ffffff; }
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Bangladesh Rainfall Prediction (XAI)</h3>
-            <span class="badge badge-green">Published</span>
-          </div>
-          <p>
-            Machine learning pipeline analyzing long-term climatic variability and rainfall forecasting
-            across Bangladesh with explainable AI interpretability methods.
-          </p>
-          <div class="tech-row">
-            <span class="tech">Python</span>
-            <span class="tech">Machine Learning</span>
-            <span class="tech">Explainable AI</span>
-          </div>
-        </article>
+    /* Hero */
+    .hero-photo-wrap {
+      width: 100%;
+      max-height: 520px;
+      overflow: hidden;
+      background: var(--forest-dark);
+    }
+    .hero-photo-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+    .hero-body {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3rem;
+      text-align: center;
+    }
+    .hero-body h1 {
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: var(--forest);
+      letter-spacing: 0.03em;
+    }
+    .hero-body h1 span {
+      display: block;
+      color: var(--mint);
+    }
+    .divider {
+      width: 100%;
+      max-width: 560px;
+      height: 1px;
+      background: var(--border);
+      margin: 1.4rem auto;
+    }
+    .hero-body p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 64ch;
+      margin: 0 auto 1.6rem;
+    }
+    .cta-dark {
+      display: inline-block;
+      width: 100%;
+      max-width: 560px;
+      background: var(--forest);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    .cta-dark:hover { background: var(--forest-dark); }
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Windows ASR &amp; LOLBins Test Lab</h3>
-            <span class="badge badge-amber">Research Lab</span>
-          </div>
-          <p>
-            Isolated virtualization lab evaluating how Windows Defender Attack Surface Reduction (ASR) rules
-            and application control policies mitigate abuse of built-in system binaries.
-          </p>
-          <div class="tech-row">
-            <span class="tech">Windows Security</span>
-            <span class="tech">QEMU/KVM</span>
-            <span class="tech">ASR Rules</span>
-          </div>
-        </article>
+    /* Sections */
+    section.pad {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .qual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .qual-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(17, 24, 39, 0.05);
+      padding: 1.75rem 1.4rem;
+      text-align: center;
+    }
+    .qual-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+      color: var(--forest);
+    }
+    .qual-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    /* Stats */
+    .stats-band {
+      background: var(--mint);
+      color: #ffffff;
+      padding: 3rem 1.25rem;
+    }
+    .stats-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-num { font-size: 2.75rem; font-weight: 900; line-height: 1.05; }
+    .stat-label { margin-top: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+
+    /* Works */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .work-card {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: #ffffff;
+    }
+    .bg-pyshop { background: linear-gradient(135deg, #102a43, #1f3d32); }
+    .bg-atlas { background: linear-gradient(135deg, #152b23, #0f4c5c); }
+    .bg-downloader { background: linear-gradient(135deg, #2b193d, #1f3d32); }
+    .bg-research { background: linear-gradient(135deg, #111827, #1e3a5f); }
+    .work-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.55rem;
+    }
+    .work-card p {
+      font-size: 0.92rem;
+      max-width: 34ch;
+      color: #e5e7eb;
+      margin-bottom: 1.25rem;
+    }
+    .visit-btn {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      border: 2px solid #ffffff;
+      padding: 0.55rem 1.75rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .visit-btn:hover { background: #ffffff; color: var(--ink); }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy);
+      color: #e5e7eb;
+      padding: 2.75rem 1.25rem;
+    }
+    .footer-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-grid h4 {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+      color: #ffffff;
+    }
+    .footer-grid a, .footer-grid span {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    .footer-grid a:hover { color: var(--mint); }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .menu-btn { display: none; }
+      .dropdown-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-bar">
+      <a href="#home" class="brand">zawad333.github.io</a>
+      <ul class="desktop-nav">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-btn" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+    </div>
+    <nav class="dropdown-menu" id="dropdownMenu" aria-label="Mobile Navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="hero-photo-wrap">
+      <img src="assets/profile.jpg" alt="MD. Nafiz Zawad" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="hero-body">
+      <h1>
+        THIS IS
+        <span>MD. NAFIZ</span>
+        <span>ZAWAD</span>
+      </h1>
+      <div class="divider"></div>
+      <p>
+        Full-stack web developer and Computer Science graduate (AIUB) building Django and Laravel web apps,
+        working in Linux environments, and researching applied cybersecurity and explainable AI.
+      </p>
+      <a href="#works" class="cta-dark">Explore Works</a>
+    </div>
+
+    <section class="pad" id="about">
+      <h2 class="section-title">Qualifications &amp; Skills</h2>
+      <div class="qual-grid">
+        <div class="qual-card">
+          <h3>Education</h3>
+          <p>BSc in Computer Science &amp; Engineering (2017–2025), AIUB — CGPA 3.33</p>
+          <p>HSC (Science), Bangladesh Navy College, Dhaka</p>
+          <p>SSC (Science), Dhanmondi Govt. Boys' High School</p>
+        </div>
+        <div class="qual-card">
+          <h3>Skills</h3>
+          <p>Python (Django), PHP (Laravel), SQL, JavaScript, HTML5, CSS</p>
+          <p>Linux Administration (Debian, Ubuntu, Kali, Mint)</p>
+          <p>Endpoint Security, QEMU/KVM, Wireshark, Nmap</p>
+        </div>
+        <div class="qual-card">
+          <h3>Research</h3>
+          <p>Published: ICCA 2026 Rainfall Prediction &amp; XAI (Bangladesh)</p>
+          <p>In Progress: Windows ASR vs. LOLBins Evaluation</p>
+          <p>In Progress: AI-Resilient Banking Authentication</p>
+        </div>
       </div>
     </section>
+
+    <section class="stats-band" aria-label="Highlights">
+      <div class="stats-grid">
+        <div><div class="stat-num">2025</div><div class="stat-label">BSc CSE Graduate</div></div>
+        <div><div class="stat-num">1</div><div class="stat-label">ICCA 2026 Paper</div></div>
+        <div><div class="stat-num">3+</div><div class="stat-label">Core Builds</div></div>
+        <div><div class="stat-num">2</div><div class="stat-label">Security Papers in Draft</div></div>
+      </div>
+    </section>
+
+    <section class="pad" id="works">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="works-grid">
+        <article class="work-card bg-pyshop">
+          <h3>PyShop — Online Shop</h3>
+          <p>Django e-commerce storefront with cart, django-allauth, PDF invoices, and admin controls.</p>
+          <a class="visit-
